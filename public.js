@@ -1,7 +1,7 @@
 // الصفحة التي تفتح عند مسح باركود الأصل
-import { DEMO, api, btn, demoBar, fail, h, icon, pic, row, show, svg, toast, token, ls } from './ui.js?v=cdf268ac';
-import { CAT } from './kinds.js?v=cdf268ac';
-import { ago, area, catTile, cond, date, field, form, go, input, photoField, remember, submitB } from './common.js?v=cdf268ac';
+import { DEMO, api, btn, demoBar, fail, h, icon, pic, row, show, svg, toast, token, ls } from './ui.js?v=76d74bd2';
+import { CAT } from './kinds.js?v=76d74bd2';
+import { ago, area, catTile, cond, date, field, form, go, input, photoField, remember, submitB } from './common.js?v=76d74bd2';
 const wrap = (...k) => show(h('.bar'), demoBar(), h('.ptag-top', {}, h('img', { src: 'logo-color.svg', alt: 'توتال لإدارة المرافق' })), ...k, h('footer.pfoot.one', {}, h('span', {}, 'توتال لإدارة المرافق'), h('a', { href: 'tel:920033108', dir: 'ltr' }, '9200 33108')), h('.bar'));
 export async function assetTag(code) {
   show(h('.bar'), h('.boot', {}, h('img', { src: 'logo-color.svg', alt: 'توتال لإدارة المرافق' }), h('span.spin')));

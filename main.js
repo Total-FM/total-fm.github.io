@@ -1,9 +1,9 @@
-import './touch.js?v=cdf268ac';
-import { fail, ls, toast } from './ui.js?v=cdf268ac';
-import { X, gate, remember, stopPoll } from './common.js?v=cdf268ac';
-import { portal } from './portal.js?v=cdf268ac';
-import { am } from './am.js?v=cdf268ac';
-import { assetTag } from './public.js?v=cdf268ac';
+import './touch.js?v=76d74bd2';
+import { fail, ls, toast } from './ui.js?v=76d74bd2';
+import { X, gate, remember, stopPoll } from './common.js?v=76d74bd2';
+import { portal } from './portal.js?v=76d74bd2';
+import { am } from './am.js?v=76d74bd2';
+import { assetTag } from './public.js?v=76d74bd2';
 
 // العناوين: بلا شيء = البوابة، #am = نظام الأصول، #a-رمز = صفحة الباركود، #tech = دخول الفني
 async function route() {

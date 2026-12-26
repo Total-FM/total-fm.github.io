@@ -1,6 +1,6 @@
-import { DEMO, api, app, ask, btn, busy, demoBar, h, icon, line, ls, sheet, show, svg, toast } from './ui.js?v=cdf268ac';
-import { SYSTEMS } from './systems.js?v=cdf268ac';
-import { X, area, errBox, field, form, go, input, isOpen, load, logout, ordersN, submitB, theme, waitUI } from './common.js?v=cdf268ac';
+import { DEMO, api, app, ask, btn, busy, demoBar, h, icon, line, ls, sheet, show, svg, toast } from './ui.js?v=76d74bd2';
+import { SYSTEMS } from './systems.js?v=76d74bd2';
+import { X, area, errBox, field, form, go, input, isOpen, load, logout, ordersN, submitB, theme, waitUI } from './common.js?v=76d74bd2';
 
 const ICONS = ['grid', 'wrench', 'pen', 'users', 'docs', 'sheet', 'chart', 'money', 'truck', 'car', 'home', 'badge', 'clock', 'shield', 'leaf', 'chat', 'cam', 'box'];
 let extra = [];

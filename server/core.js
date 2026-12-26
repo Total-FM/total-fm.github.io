@@ -18,8 +18,13 @@ const MAXP = 4;
 export function createApi({ store: S, adminOk, demo = false }) {
   const json = (d, st = 200) => new Response(JSON.stringify(d), { status: st, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
   const img = u => { if (!u) throw new E(404, 'لا توجد صورة'); return new Response(u, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=86400', 'x-content-type-options': 'nosniff' } }); };
-  async function guard(key, max, mins) { const r = await S.get('rl/' + key); if (r && r.n >= max && Date.now() < r.t + mins * 6e4) throw new E(429, `محاولات كثيرة. حاول بعد ${mins} دقيقة`); }
-  async function miss(key, mins) { const r = await S.get('rl/' + key), old = !r || Date.now() > r.t + mins * 6e4; await S.set('rl/' + key, { n: old ? 1 : r.n + 1, t: old ? Date.now() : r.t }); }
+  // كل محاولة تحجز خانة مرقّمة قبل الفحص، فلا تفلت المحاولات المتزامنة من الحد. يرجع دالة تحرّر الخانة عند النجاح
+  async function take(key, max, mins) {
+    const p = `rl/${key}/`, w = p + Math.floor(Date.now() / (mins * 6e4)) + '/', all = await S.list(p), old = all.filter(r => !r.key.startsWith(w)), n = all.length - old.length;
+    for (const r of old) await S.del(r.key);
+    if (n < max) for (let i = 0; i < max; i++) { const k = w + (n + i) % max; if (await S.add(k, 1)) return () => S.del(k); }
+    throw new E(429, `محاولات كثيرة. حاول بعد ${mins} دقيقة`);
+  }
   const bearer = r => (r.headers.get('authorization') || '').slice(7);
 
   // من يتصل: الإدارة (نفس دخول بوابة توتال) أو فني برمزه
@@ -61,10 +66,10 @@ export function createApi({ store: S, adminOk, demo = false }) {
     ['GET', 'me', async req => { let me = null; try { me = await who(req); } catch { /* غير مسجّل */ } return json({ me, demo }); }],
     // الدخول بالجوال ورمز من 6 أرقام تصدره الإدارة
     ['POST', 'tech/login', async (req, _, ip) => {
-      const b = await req.json(), phone = normTel(b.phone), k = 'tl/' + (phone || 'x'), k2 = 'tlip/' + (ip || 'x'); await guard(k, 6, 15); await guard(k2, 20, 15);
+      const b = await req.json(), phone = normTel(b.phone), k = 'tl/' + (phone || 'x'), k2 = 'tlip/' + (ip || 'x'); const f1 = await take(k, 6, 15), f2 = await take(k2, 20, 15);
       const m = (await rows('team/')).find(x => x.phone === phone && x.active);
-      if (!m || !same(await kdf(String(b.pin || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), m.salt), m.hash)) { await miss(k, 15); await miss(k2, 15); throw new E(403, 'رقم الجوال أو الرمز غير صحيح'); }
-      const token = rnd(43, B62); await S.set('tsess/' + await sha(token), { id: m.id, exp: Date.now() + 60 * DAY }); return json({ token, name: m.name });
+      if (!m || !same(await kdf(String(b.pin || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)), m.salt), m.hash)) throw new E(403, 'رقم الجوال أو الرمز غير صحيح');
+      const token = rnd(43, B62); await f1(); await f2(); await S.set('tsess/' + await sha(token), { id: m.id, exp: Date.now() + 60 * DAY }); return json({ token, name: m.name });
     }],
     ['POST', 'tech/logout', async req => { await S.del('tsess/' + await sha(bearer(req))); return json({}); }],
 
@@ -121,8 +126,8 @@ export function createApi({ store: S, adminOk, demo = false }) {
     ['GET', 'a/:c/id', async (req, [c]) => { await who(req); return json({ id: (await byCode(c)).id }); }],
     ['GET', 'a/:c/photo', async (_, [c]) => { const a = await byCode(c); return img(a.photo && await S.getBin(`a/${a.id}/${a.photo}`)); }],
     ['POST', 'a/:c/report', async (req, [c], ip) => {
-      const a = await byCode(c), k = 'rep/' + (ip || 'x'), k2 = 'repa/' + a.id; await guard(k, 6, 60); await guard(k2, 15, 60); const b = await req.json();
-      const o = await create(a, { text: b.text, urgent: b.urgent, stopped: false, photos: (b.photos || []).slice(0, 3) }, { role: 'public', name: str(b.name, 60, 'اسمك', 2), phone: normTel(b.phone) }); await miss(k, 60); await miss(k2, 60); return json({ no: o.no });
+      const a = await byCode(c), k = 'rep/' + (ip || 'x'), k2 = 'repa/' + a.id; const b = await req.json(); await take(k, 6, 60); await take(k2, 15, 60);
+      const o = await create(a, { text: b.text, urgent: b.urgent, stopped: false, photos: (b.photos || []).slice(0, 3) }, { role: 'public', name: str(b.name, 60, 'اسمك', 2), phone: normTel(b.phone) }); return json({ no: o.no });
     }],
   ].map(([m, p, f]) => [m, new RegExp('^' + p.replace(/:\w+/g, '([A-Za-z0-9-]+)') + '$'), f]);
 

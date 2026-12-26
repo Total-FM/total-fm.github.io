@@ -1,5 +1,5 @@
-import { DEMO, api, app, ask, btn, busy, demoBar, h, icon, ls, sheet, show, shrink, svg, toast, token, CFG } from './ui.js?v=cdf268ac';
-import { CAT, COND, OST } from './kinds.js?v=cdf268ac';
+import { DEMO, api, app, ask, btn, busy, demoBar, h, icon, ls, sheet, show, shrink, svg, toast, token, CFG } from './ui.js?v=76d74bd2';
+import { CAT, COND, OST } from './kinds.js?v=76d74bd2';
 export const DAY = 864e5, go = x => { if (location.hash.slice(1) === x) dispatchEvent(new Event('hashchange')); else location.hash = x; };
 export const reload = () => dispatchEvent(new Event('hashchange'));
 export const base = () => CFG.base || location.href.replace(/#.*$/, '');

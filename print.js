@@ -1,8 +1,8 @@
 // ملصقات الباركود وتقرير الإغلاق: تُرسم على لوحة ثم تُحفظ PDF، فيظهر العربي صحيحًا على أي جهاز
-import { h, picUrl, save, when } from './ui.js?v=cdf268ac';
-import { matrix as qr } from './lib/qr.js?v=cdf268ac';
-import { CAT, COND } from './kinds.js?v=cdf268ac';
-import { link, span } from './common.js?v=cdf268ac';
+import { h, picUrl, save, when } from './ui.js?v=76d74bd2';
+import { matrix as qr } from './lib/qr.js?v=76d74bd2';
+import { CAT, COND } from './kinds.js?v=76d74bd2';
+import { link, span } from './common.js?v=76d74bd2';
 export const matrix = qr;
 const NAVY = '#172A7E', TEAL = '#00B6AD', SKY = '#00AEEF', INK = '#1B2340', GREY = '#5B6484', LINE = '#DCE2F0', SOFT = '#EEF2FA';
 let logo; const getLogo = () => logo ||= fetch(new URL('./logo-color.svg', document.baseURI)).then(r => r.text()).then(t => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(t.replace('<svg ', '<svg width="2336" height="355" ')))); }));
