@@ -1,0 +1,60 @@
+export const CFG = window.PORTAL || {}, DEMO = !CFG.api, $ = s => document.querySelector(s), app = $('#app');
+export const base = () => CFG.base || location.href.replace(/#.*$/, '');
+
+/* ---------- أدوات ---------- */
+export const I = { grid: 'M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z', box: 'M12 3 4 7v10l8 4 8-4V7l-8-4ZM4 7l8 4 8-4M12 11v10', wrench: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z', qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500v2.500H14zM20 14v2M17.500 20H20v-2.500M14 20v-.5', cam: 'M4 8h3l1.500-2.500h7L17 8h3v11H4zM12 16.500a3.200 3.200 0 1 0 0-6.400 3.200 3.200 0 0 0 0 6.400Z', print: 'M7 8V3h10v5M7 17H4V8h16v9h-3M7 13.500h10V21H7z', alert: 'M12 4 2.500 20h19L12 4ZM12 10v4.500M12 17.200v.1', pin: 'M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11ZM12 12.200a2.200 2.200 0 1 0 0-4.400 2.200 2.200 0 0 0 0 4.400Z', drop: 'M12 3.500s-6 6.500-6 11a6 6 0 0 0 12 0c0-4.500-6-11-6-11ZM9.500 15a2.500 2.500 0 0 0 2.500 2.500', bolt: 'M13 3 5 13.500h6L10.500 21 19 10.500h-6L13 3Z', snow: 'M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500', lift: 'M5 3h14v18H5zM12 3v18M8.500 13.500v-3M15.500 10.500v3', pipe: 'M3 8h7a4 4 0 0 1 4 4v9M3 14h5v7M3 6v10M6.500 21h9', flame: 'M12 21a6 6 0 0 0 6-6c0-4.500-4-6-4.500-11C10 6 9 9 9.500 11.500 8.500 11 8 10 8 9c-1.300 1.500-2 3.500-2 6a6 6 0 0 0 6 6Z', gate: 'M4 21V4M20 21V4M4 7h16M4 17h16M8 7v10M12 7v10M16 7v10', leaf: 'M5 19C5 9 11 4.500 20 4.500 20 14 15 19 8 18M5 20c1-4 4-7 8-9', phone: 'M6 3.500h3l1.500 4-2 1.500a11 11 0 0 0 5.500 5.500l1.500-2 4 1.500v3a2 2 0 0 1-2 2A15.500 15.500 0 0 1 4 5.500a2 2 0 0 1 2-2Z', link: 'M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.200 1.200M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.200-1.200', chart: 'M4 20h16M7 16v-5M12 16V6M17 16v-8', car: 'M4 16v-4l2-5h12l2 5v4zM4 12h16M7 16v2.500M17 16v2.500', money: 'M3 6h18v12H3zM12 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5ZM6 9v.1M18 15v.1', badge: 'M6 6h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM10 3h4v5h-4zM9.5 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM7 17c.3-1.4 1.2-2 2.5-2s2.200.6 2.500 2M15 12h2M15 15.500h2', truck: 'M3 6h11v10H3zM14 9.500h4l3 3.500v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17.500 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4', group: 'M8 7h12v13H8zM4 16V3h12M11.500 13.500l2 2 3.500-4', chev: 'm6 9 6 6 6-6', home: 'M4 11.5 12 4l8 7.5M6 10v10h12V10M10 20v-5h4v5', docs: 'M8 3h8l4 4v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM10 10h6M10 14h6', tpl: 'M4 4h16v5H4zM4 13h7v7H4zM15 13h5v7h-5z', users: 'M9 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.8 19.5c.6-3.3 3-5 6.2-5s5.6 1.7 6.2 5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.9c1.8.7 2.9 2.2 3.3 4.6', bell: 'M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16ZM10 20.5h4', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3.5 2', more: 'M12 6.2v-.4M12 12.2v-.4M12 18.2v-.4', chat: 'M4 5h16v11H11l-4.5 4V16H4z', search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM15.5 15.5 20 20', ban: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM5.8 5.8l12.4 12.4', sheet: 'M5 4h14v16H5zM5 10h14M5 15h14M11 4v16', out: 'M10 4H5v16h5M14 8l4 4-4 4M18 12H9', send: 'M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z', next: 'm15 5-7 7 7 7', plus: 'M12 5v14M5 12h14', gear: 'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z', filter: 'M4 7h9M19 7h1M4 17h1M11 17h9M16 9.6a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2ZM8 19.6a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2Z', lock: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3', stamp: 'M9 13V9.5a3 3 0 1 1 6 0V13M5 13h14v4H5zM6 20h12', x: 'M6 6l12 12M18 6 6 18', check: 'm5 12.5 4.6 4.6L19 7.5', file: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5ZM14 3v5h5', back: 'm9 5 7 7-7 7', copy: 'M9 9h10v11H9zM15 9V4H5v11h4', down: 'M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14', pen: 'M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4', shield: 'M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.5V6l-7-3Zm-3.2 9 2.4 2.4 4.2-4.6', share: 'M12 15V4m-4 3.5L12 4l4 3.5M6 12v7h12v-7', eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 14.8a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6Z', erase: 'M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13' };
+export const svg = n => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); const p = document.createElementNS(s.namespaceURI, 'path'); p.setAttribute('d', I[n]); s.append(p); return s; };
+// كل النصوص تُضاف كنص عادي لا كـ HTML
+export function h(tag, a, ...kids) {
+  const [t, ...c] = tag.split('.'), e = document.createElement(t || 'div'); if (c.length) e.className = c.join(' ');
+  for (const [k, v] of Object.entries(a || {})) if (v == null || v === false) continue; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'style') e.style.cssText = v; else if (k in e && k !== 'list' && typeof v !== 'string') e[k] = v; else e.setAttribute(k, v === true ? '' : v);
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k); return e;
+}
+export const btn = (label, onclick, cls = '', ic) => h('button.btn' + (cls && '.' + cls), { type: 'button', onclick }, ic && svg(ic), label);
+export const icon = (n, label, onclick, cls = '') => h('button.icon' + cls, { type: 'button', onclick, 'aria-label': label, title: label }, svg(n));
+let tt;
+export const toast = m => { const t = $('#toast'); (document.querySelector('dialog[open]:last-of-type') || document.body).append(t); t.textContent = m; void t.offsetWidth; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2800); };
+export const show = (...n) => { app.replaceChildren(...n.filter(Boolean)); scrollTo(0, 0); };
+export const when = t => new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { timeZone: 'Asia/Riyadh', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(t);
+export const day = t => new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { timeZone: 'Asia/Riyadh', day: 'numeric', month: 'long' }).format(t);
+export async function busy(b, f) { if (b.disabled) return; const k = [...b.childNodes]; b.disabled = true; b.replaceChildren(h('span.spin')); try { return await f(); } finally { b.disabled = false; b.replaceChildren(...k); } }
+export function sheet(title, ...body) { const d = h('dialog', { 'aria-label': title }, h('.sheet', {}, h('header', {}, h('h2', {}, title), icon('x', 'إغلاق', () => d.close())), ...body)); d.addEventListener('close', () => { if (d.contains($('#toast'))) document.body.append($('#toast')); d.remove(); }); d.addEventListener('click', e => { if (e.target === d) d.close(); }); document.body.append(d); d.showModal(); return d; }
+export function ask(title, msg, yes, red) { return new Promise(r => { let v = false; const d = sheet(title, h('p', {}, msg), h('.rowb', {}, btn(yes, () => { v = true; d.close(); }, red ? 'red' : ''), btn('رجوع', () => d.close(), 'sec'))); d.addEventListener('close', () => r(v)); }); }
+export const row = (k, v) => v ? h('div', {}, h('dt', {}, k), h('dd', {}, v)) : null;
+
+/* ---------- الاتصال بالخادم ---------- */
+let engine; const mem = {};
+// نفس مفاتيح نظام التوقيع، فالدخول مرة واحدة يفتح النظامين
+export const ls = { get: k => { try { return localStorage.getItem('esign.' + k) ?? mem[k]; } catch { return mem[k]; } }, set: (k, v) => { mem[k] = v; try { v ? localStorage.setItem('esign.' + k, v) : localStorage.removeItem('esign.' + k); } catch { /* تخزين غير متاح */ } } };
+export const token = () => ls.get('token') || ls.get('tech');
+export async function api(method, path, body, { raw, auth } = {}) {
+  const H = { 'content-type': 'application/json' }, t = token(); if (t) H.authorization = 'Bearer ' + t;
+  const o = { method, headers: H, body: body == null ? undefined : JSON.stringify(body) }; let r;
+  if (DEMO) { engine ||= import('./demo.js').then(m => m.demo()); r = await (await engine)(new Request('https://demo.local/' + path, o), path); }
+  else try { r = await fetch((auth ? CFG.auth : CFG.api) + '/' + path, o); } catch { throw Object.assign(new Error('تعذّر الاتصال. تحقق من الإنترنت وأعد المحاولة'), { net: true }); }
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw Object.assign(new Error(j.error || 'حدث خطأ. أعد المحاولة'), { status: r.status, code: j.code }); }
+  return raw ? new Uint8Array(await r.arrayBuffer()) : r.json();
+}
+// صورة محمية: تُجلب بالدخول ثم تُعرض
+const pics = new Map();
+export function pic(path, alt, cls = '') { const i = h('img' + cls, { alt }); let p = pics.get(path); if (!p) pics.set(path, p = api('GET', path, null, { raw: true }).then(u => URL.createObjectURL(new Blob([u], { type: 'image/jpeg' })))); p.then(u => { i.src = u; }, () => { pics.delete(path); i.remove(); }); return i; }
+export const picUrl = async path => { pic(path, ''); return pics.get(path); };
+// تصغير الصورة قبل الرفع
+export async function shrink(file) {
+  const im = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => { throw new Error('تعذّر فتح الصورة. جرّب JPG أو PNG'); });
+  for (let side = 1400, q = .78; ; side *= .8, q -= .06) { const k = Math.min(1, side / Math.max(im.width, im.height)), c = h('canvas', { width: Math.round(im.width * k), height: Math.round(im.height * k) }), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); const s = c.toDataURL('image/jpeg', q).split(',')[1]; if (s.length < 8e5 || side < 500) return s; }
+}
+export async function save(bytes, name, ext = 'pdf') {
+  const type = { csv: 'text/csv;charset=utf-8', png: 'image/png' }[ext] || 'application/pdf'; name = name.replace(/[\\/:*?"<>|#&]+/g, ' ').trim() + '.' + ext;
+  if (window.claude?.use) { const d = await window.claude.use('downloads'); if (!d) return toast('التنزيل غير متاح في هذا العرض'); try { await d.save({ filename: name, data: new Blob([bytes], { type }) }); } catch { toast('لم يُحفظ الملف'); } return; }
+  const u = URL.createObjectURL(new Blob([bytes], { type })), a = h('a', { href: u, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 6e4);
+}
+export const copy = async t => { try { await navigator.clipboard.writeText(t); toast('تم النسخ'); } catch { const i = h('input', { type: 'text', value: t }); (document.querySelector('dialog[open]') || document.body).append(i); i.select(); document.execCommand('copy'); i.remove(); toast('تم النسخ'); } };
+
+/* ---------- مشترك ---------- */
+export const demoBar = () => DEMO && h('.demo', {}, h('div', {}, 'نسخة تجريبية ببيانات افتراضية، ومسح الباركود يعمل بعد النشر.'));
+export const fail = (e, retry, head = []) => show(...head, h('.hero.bad', {}, h('.mark', {}, svg('x')), h('h1', {}, 'تعذّر فتح الصفحة'), h('p', {}, e.message), retry && btn('إعادة المحاولة', () => retry())));
+
+// صف قابل للضغط داخل بطاقة: أيقونة، عنوان، قيمة، سهم
+export const line = (ic, tone, title, sub, value, onclick, cls = '') => h('button.line' + cls, { type: 'button', onclick }, h('span.tile.' + tone, {}, typeof ic === 'string' ? svg(ic) : ic), h('span.tx', {}, h('strong', {}, title), sub && h('small', {}, sub)), value != null && value !== false && h('span.val', {}, value), svg('next'));
+export const card = (title, ...kids) => h('section', {}, title && h('h2', {}, title), h('.card', {}, ...kids));
