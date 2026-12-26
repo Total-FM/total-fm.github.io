@@ -37,3 +37,11 @@ form.form>.rowb .btn.wide{width:auto}.form :is(input[type=date]){-webkit-appeara
 @media(max-width:899px){.dk-only{display:none}.dcols>div>section.dk-only{display:none}}
 @media(min-width:900px){.asum .rowb .btn{flex:1}.side .btn+.btn{margin-top:-8px}.sum .rowb .btn{flex:1}}
 [data-theme=dark] :is(.ptop,.boot)>img{content:url(logo-white.svg)}
+/* تأثير اللمس والضغط */
+.rp{position:absolute!important;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;margin:0!important;z-index:0;width:auto!important;height:auto!important;background:none!important;display:block!important}.rp i{position:absolute;border-radius:50%;background:currentColor;opacity:0;transform:scale(.12);animation:rpl .58s cubic-bezier(.2,.7,.3,1)}@keyframes rpl{0%{opacity:.2;transform:scale(.12)}60%{opacity:.11}100%{opacity:0;transform:scale(1)}}
+.btn,.sys,.icon,.fab,button.met,.pill,.tabs button,.quick span,.ph-add,button.ph,button.mini,.icp button,.tabbar a svg,.line .tile{transition:transform .32s cubic-bezier(.3,1.6,.5,1),background .18s,color .18s,border-color .18s,box-shadow .18s}
+:is(.btn,.pill,.ph-add,button.ph,button.mini).tch{transform:scale(.965);transition-duration:.09s}.sys.tch,button.met.tch{transform:scale(.95);transition-duration:.09s}:is(.icon,.fab,.icp button).tch,.tabs button.tch{transform:scale(.9);transition-duration:.09s}
+.btn.tch{background:var(--brand2)}.btn:is(.sec,.ghost).tch{background:var(--card)}.btn.red.tch{background:var(--rl)}.btn.wa.tch{background:#0A6A41}
+a.sys.tch{background:#172A7E;border-color:#172A7E;color:#fff;box-shadow:none}a.sys.tch small{color:#C9D2F3}a.sys.tch .sys-i{background:rgba(255,255,255,.14);color:#fff}.sys-w:has(a.sys.tch) .sys-m{color:#fff}
+.line.tch{background:var(--card)}.line.tch .tile{transform:scale(.9);transition-duration:.09s}.menu button.tch,.side nav a.tch{background:var(--card)}.tabbar a.tch svg{transform:scale(.82);transition-duration:.09s}.quick button.tch span{transform:scale(.88);transition-duration:.09s}label.ck.tch,.link-b.tch,.more summary.tch{opacity:.6}
+:is(.line,.btn.sec,.btn.ghost,button.met,.menu button,.icon.round,.tabs button,.side nav a,.tabbar a,.ph-add,button.mini,.sys.add)>.rp i{background:var(--sky)}

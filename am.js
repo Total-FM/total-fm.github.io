@@ -1,8 +1,8 @@
 // نظام صيانة الأصول
-import { DEMO, api, ask, btn, busy, card, copy, demoBar, h, icon, line, pic, row, save, sheet, show, svg, toast, when } from './ui.js?v=2ab8162a';
-import { CAT, COND, OST } from './kinds.js?v=2ab8162a';
-import { DAY, X, ago, area, assetsN, base, catTile, cond, date, field, form, go, head, input, isAdmin, isOpen, link, load, logout, nav, num, orderRow, ordersN, ost, photoField, poll, reload, select, span, submitB, theme, wa, waitUI } from './common.js?v=2ab8162a';
-import { labels, matrix, report } from './print.js?v=2ab8162a';
+import { DEMO, api, ask, btn, busy, card, copy, demoBar, h, icon, line, pic, row, save, sheet, show, svg, toast, when } from './ui.js?v=cdf268ac';
+import { CAT, COND, OST } from './kinds.js?v=cdf268ac';
+import { DAY, X, ago, area, assetsN, base, catTile, cond, date, field, form, go, head, input, isAdmin, isOpen, link, load, logout, nav, num, orderRow, ordersN, ost, photoField, poll, reload, select, span, submitB, theme, wa, waitUI } from './common.js?v=cdf268ac';
+import { labels, matrix, report } from './print.js?v=cdf268ac';
 
 /* ---------- الهيكل ---------- */
 const NAV = () => [['am', 'الرئيسية', 'home'], ['am-assets', 'الأصول', 'box'], ['am-orders', 'أوامر العمل', 'wrench'], ...(isAdmin() ? [['am-team', 'الفنيون', 'users']] : [])];
