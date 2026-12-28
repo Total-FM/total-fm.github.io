@@ -1,5 +1,5 @@
-import { DEMO, api, app, ask, btn, busy, demoBar, h, icon, ls, sheet, show, shrink, svg, toast, token, CFG } from './ui.js?v=76d74bd2';
-import { CAT, COND, OST } from './kinds.js?v=76d74bd2';
+import { DEMO, api, app, ask, btn, busy, demoBar, h, icon, ls, sheet, show, shrink, svg, toast, token, CFG } from './ui.js?v=d81aa550';
+import { CAT, COND, CRIT, LIFE, OST, OWN } from './kinds.js?v=d81aa550';
 export const DAY = 864e5, go = x => { if (location.hash.slice(1) === x) dispatchEvent(new Event('hashchange')); else location.hash = x; };
 export const reload = () => dispatchEvent(new Event('hashchange'));
 export const base = () => CFG.base || location.href.replace(/#.*$/, '');
@@ -14,18 +14,27 @@ export const wa = p => (p || '').replace(/^0(5\d{8})$/, '966$1');
 const CC = { run: 'signed', warn: 'viewed', stop: 'expired' }, OC = { open: 'sent', progress: 'viewed', closed: 'signed', cancelled: 'draft' };
 export const cond = c => h('span.st.' + CC[c], {}, COND[c]), ost = o => h('span.st.' + OC[o.state], {}, OST[o.state]);
 export const catTile = (c, cls = '') => h('span.tile.' + CAT[c][2] + cls, {}, svg(CAT[c][1]));
+export const inReg = a => a.life !== 'gone';
+export const ownChip = o => h('span.own.' + o, {}, svg(OWN[o][2]), OWN[o][0]);
+export const critChip = c => c && c < 3 && h('span.own.crit', {}, svg('alert'), CRIT[c][0]);
+export const lifeChip = l => l && l !== 'use' && h('span.own', {}, LIFE[l]);
+// حالة العقد من تاريخ نهايته
+export const ctState = c => { if (!c?.end) return null; const d = Date.parse(c.end) + DAY - Date.now(); return d < 0 ? ['انتهى', 'expired'] : d < 30 * DAY ? ['ينتهي قريبًا', 'viewed'] : ['سارٍ', 'signed']; };
+export const ctChip = c => { const s = ctState(c); return s && h('span.st.' + s[1], {}, s[0]); };
+// مكان الأصل باختصار: أصول توتال تتبع من يستلمها، وأصول العقود تتبع موقعها
+export const whereIs = a => a.own === 'total' ? [a.keeper && `عهدة ${a.keeper}`, a.site].filter(Boolean).join(' · ') : a.site + (a.place ? ' · ' + a.place : '');
 export const isOpen = o => o.state === 'open' || o.state === 'progress';
-export const orderRow = (o, a, extra) => h('button.line.ol', { type: 'button', onclick: () => go('am-order-' + o.id) }, h('span.tile.' + (!isOpen(o) ? 'grey' : o.urgent ? 'red' : 'navy'), {}, svg(o.state === 'closed' ? 'check' : o.urgent && isOpen(o) ? 'alert' : 'wrench')), h('span.tx', {}, h('strong', {}, o.text), h('small', {}, extra || (a ? `${a.name} · ${a.site}` : o.no))), h('span.end', {}, ost(o), h('small', {}, ago(o.closedAt || o.created))));
+export const orderRow = (o, a, extra) => h('button.line.ol', { type: 'button', onclick: () => go('am-order-' + o.id) }, h('span.tile.' + (!isOpen(o) ? 'grey' : o.urgent ? 'red' : 'navy'), {}, svg(o.state === 'closed' ? 'check' : o.urgent && isOpen(o) ? 'alert' : 'wrench')), h('span.tx', {}, h('strong', {}, o.text), h('small', {}, extra || (a ? `${a.name} · ${a.own === 'total' ? 'ملك توتال' : a.site}` : o.no))), h('span.end', {}, ost(o), h('small', {}, ago(o.closedAt || o.created))));
 export const waitUI = () => { const r = i => h('.kr', {}, h('i.ks.q', { style: 'width:34px;height:34px' }), h('span.kt', {}, h('i.ks', { style: `width:${[62, 48, 70, 54][i % 4]}%;height:11px` }), h('i.ks.l', { style: `width:${[40, 58, 34][i % 3]}%;height:8px` }))); show(h('.bar'), h('main', { role: 'status', 'aria-label': 'جارٍ الفتح' }, h('i.ks', { style: 'width:140px;height:20px;margin:14px 0 22px' }), h('.card', {}, [0, 1, 2, 3, 4, 5].map(r)))); };
 
 /* ---------- البيانات ---------- */
-export const X = { me: null, assets: [], orders: [], team: [], A: new Map(), T: new Map(), ready: false };
-export async function load() { const d = await api('GET', 'all'); Object.assign(X, d, { A: new Map(d.assets.map(a => [a.id, a])), T: new Map(d.team.map(t => [t.id, t])), ready: true }); for (const a of X.assets) { a.orders = X.orders.filter(o => o.asset === a.id); a.open = a.orders.filter(isOpen); } return X; }
+export const X = { me: null, assets: [], orders: [], team: [], contracts: [], live: [], A: new Map(), C: new Map(), T: new Map(), ready: false };
+export async function load() { const d = await api('GET', 'all'); Object.assign(X, d, { A: new Map(d.assets.map(a => [a.id, a])), T: new Map(d.team.map(t => [t.id, t])), C: new Map(d.contracts.map(c => [c.id, c])), live: d.assets.filter(inReg), ready: true }); for (const a of X.assets) { a.orders = X.orders.filter(o => o.asset === a.id); a.open = a.orders.filter(isOpen); } return X; }
 export const isAdmin = () => X.me?.role === 'admin';
 let timer; export const stopPoll = () => clearInterval(timer);
 // تحديث تلقائي كل 45 ثانية أثناء فتح الصفحة
 export function poll(render) {
-  clearInterval(timer); const sig = () => JSON.stringify([X.orders.map(o => [o.id, o.state, o.tech, o.text]), X.assets.map(a => [a.id, a.cond, a.name])]), here = location.hash;
+  clearInterval(timer); const sig = () => JSON.stringify([X.orders.map(o => [o.id, o.state, o.tech, o.text]), X.assets.map(a => [a.id, a.cond, a.name, a.own, a.life, a.keeper, a.site, a.checked?.at]), X.contracts]), here = location.hash;
   timer = setInterval(async () => {
     if (location.hash !== here) return clearInterval(timer); if (document.hidden) return; const b = sig(), old = new Set(X.orders.map(o => o.id)); try { await load(); } catch { return; }
     if (sig() === b) return; const n = X.orders.find(o => !old.has(o.id)); if (n) toast(`${n.from === 'public' ? 'بلاغ جديد' : 'أمر عمل جديد'} على «${X.A.get(n.asset)?.name}»`);
